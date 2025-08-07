@@ -1,0 +1,6 @@
+# Python dependencies for the project
+# Add your project dependencies here
+# Example:
+# pandas==2.1.0
+# numpy==1.24.0
+# requests==2.31.0
