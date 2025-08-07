@@ -1,0 +1,66 @@
+name: 'my_dbt_project'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'my_dbt_project'
+
+# These configurations specify where dbt should look for different types of files.
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"  # directory which will store compiled SQL files
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+models:
+  my_dbt_project:
+    # Config indicated by + and applies to all files under models/example/
+    example:
+      +materialized: view
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+    intermediate:
+      +materialized: ephemeral
+
+# Configuring tests
+tests:
+  +warn_if: ">10"
+  +error_if: ">100"
+
+# Configuring seeds
+seeds:
+  my_dbt_project:
+    +column_types:
+      id: integer
+      created_at: timestamp
+
+# Configuring snapshots
+snapshots:
+  my_dbt_project:
+    +target_schema: snapshots
+    +strategy: timestamp
+    +updated_at: updated_at
+
+# Configuring packages
+packages-install-path: "dbt_packages"
+
+# Configuring documentation
+docs-paths: ["docs"]
+asset-paths: ["assets"]
+
+# Configuring logging
+log-path: "logs"
+
+# Configuring vars
+vars:
+  # Add your project variables here
+  my_var: "my_value"

@@ -1,6 +1,46 @@
-# Python dependencies for the project
-# Add your project dependencies here
-# Example:
-# pandas==2.1.0
-# numpy==1.24.0
-# requests==2.31.0
+# Unified dependencies for Airflow, DBT, and tooling
+# Note: Do NOT include apache-airflow here; it comes from the base image
+
+# Airflow providers
+apache-airflow-providers-postgres==5.7.1
+apache-airflow-providers-http==4.7.0
+apache-airflow-providers-slack==8.2.0
+apache-airflow-providers-email==3.2.0
+
+# DBT core and adapters
+dbt-core==1.7.3
+dbt-postgres==1.7.3
+dbt-snowflake==1.7.3
+dbt-bigquery==1.7.3
+dbt-redshift==1.7.3
+dbt-databricks==1.7.3
+dbt-synapse==1.7.3
+
+# Data processing libraries
+pandas==2.1.0
+numpy==1.24.0
+pyarrow==14.0.1
+polars==0.20.0
+
+# Database connectors
+psycopg2-binary==2.9.7
+sqlalchemy==2.0.21
+
+# Monitoring and logging
+prometheus-client==0.17.1
+structlog==23.1.0
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0
+click==8.1.7
+rich==13.5.3
+colorama==0.4.6
+
+# Testing and development
+pytest==7.4.2
+pytest-cov==4.1.0
+pytest-dbt==1.4.0
+black==23.9.1
+flake8==6.1.0
+mypy==1.5.1

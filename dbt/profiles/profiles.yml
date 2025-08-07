@@ -1,0 +1,30 @@
+my_dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: airflow
+      password: airflow
+      port: 5432
+      dbname: airflow
+      schema: dbt_models
+      threads: 4
+      keepalives_idle: 0
+      search_path: dbt_models
+      retries: 3
+      retry_on_database_error: true
+      
+    prod:
+      type: postgres
+      host: postgres
+      user: airflow
+      password: airflow
+      port: 5432
+      dbname: airflow
+      schema: dbt_models_prod
+      threads: 8
+      keepalives_idle: 0
+      search_path: dbt_models_prod
+      retries: 3
+      retry_on_database_error: true

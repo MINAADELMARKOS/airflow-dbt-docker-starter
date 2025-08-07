@@ -1,0 +1,119 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staged orders data from raw source"
+    columns:
+      - name: order_id
+        description: "Primary key for orders"
+        tests:
+          - unique
+          - not_null
+      
+      - name: customer_id
+        description: "Foreign key to customers table"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      
+      - name: order_total
+        description: "Total amount for the order"
+        tests:
+          - not_null
+          - positive_values
+      
+      - name: order_status
+        description: "Status of the order"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['pending', 'processing', 'shipped', 'delivered', 'cancelled']
+
+  - name: dim_customers
+    description: "Customer dimension table with aggregated metrics"
+    columns:
+      - name: customer_id
+        description: "Primary key for customers"
+        tests:
+          - unique
+          - not_null
+      
+      - name: customer_segment
+        description: "Customer segment based on order count"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['VIP', 'Regular', 'New', 'Inactive']
+      
+      - name: value_segment
+        description: "Value segment based on total spent"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['High Value', 'Medium Value', 'Low Value', 'No Purchase']
+
+  - name: fct_orders
+    description: "Fact table for order transactions"
+    columns:
+      - name: order_item_id
+        description: "Primary key for order items"
+        tests:
+          - unique
+          - not_null
+      
+      - name: order_id
+        description: "Foreign key to orders"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      
+      - name: customer_id
+        description: "Foreign key to customers"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      
+      - name: line_total
+        description: "Calculated line total"
+        tests:
+          - not_null
+          - positive_values
+      
+      - name: delivery_days
+        description: "Days between shipped and delivered"
+        tests:
+          - positive_values_or_null
+
+sources:
+  - name: raw_data
+    description: "Raw data from source systems"
+    tables:
+      - name: orders
+        description: "Raw orders data"
+        columns:
+          - name: order_id
+            tests:
+              - unique
+              - not_null
+      
+      - name: customers
+        description: "Raw customers data"
+        columns:
+          - name: customer_id
+            tests:
+              - unique
+              - not_null
+      
+      - name: products
+        description: "Raw products data"
+        columns:
+          - name: product_id
+            tests:
+              - unique
+              - not_null
